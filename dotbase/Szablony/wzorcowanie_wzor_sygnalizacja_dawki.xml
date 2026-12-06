@@ -1,0 +1,38 @@
+<table>
+    <tc width="18.2cm"/>
+    <tr>
+        <td:head background="<% $ct %>" border="nil">
+            <p tabs="7.7mm">
+                <img src="img/wyk-bia.png" width="6.5mm" height="6.5mm" vertical="paragraph -1.4mm" horizontal="character 0mm" />
+                <font color="white"><tab/><b><% numeruj() %>. WYNIKI WZORCOWANIA</b></font>
+            </p>
+        </td:head>
+    </tr>
+</table>
+
+<p><font size="0.1mm">&nbsp;</font></p>
+
+<%!
+    let margin = sygnalizacjaDawki.wyniki.length > 12 ? "0mm" : "0.7mm";
+%>
+
+<table>
+    <tc width="5.4cm"/>
+    <tc width="7.4cm"/>
+    <tc width="5.4cm"/>
+    <tr>
+        <td:head margin="1.8mm 1mm" background="<% $nj %>"><p align="center"><font face="Aptos Narrow">Wartość wzorcowa<br/><% escape(sygnalizacjaDawki.jednostka) %></font></p></td:head>
+        <td:head margin="1.8mm 1mm" background="<% $nj %>"><p align="center"><font face="Aptos Narrow">Rzeczywiste wartości, przy których włączona zostaje sygnalizacja ostrzegawcza<br/><% escape(sygnalizacjaDawki.jednostka) %></font></p></td:head>
+        <td:head margin="1.8mm 1mm" background="<% $nj %>"><p align="center"><font face="Aptos Narrow">Wartość współczynnika poprawkowego</font></p></td:head>
+    </tr>
+    <%!
+    for (let i = 0; i < sygnalizacjaDawki.wyniki.length; i++) {
+        let wynik = sygnalizacjaDawki.wyniki[i];
+    %>
+    <tr>
+        <td:kom margin="<% margin %>"><p align="center"><% escape(wynik.wartoscWzorcowa) %></p></td:kom>
+        <td:kom margin="<% margin %>"><p align="center"><% escape(wynik.wartosc) %> ± <% escape(wynik.niepewnosc) %></p></td:kom>
+        <td:kom margin="<% margin %>"><p align="center"><% escape(wynik.wspolczynnik) %> ± <% escape(wynik.niepewnoscWspolczynnika) %></p></td:kom>
+    </tr>
+    <%! } %>
+</table>

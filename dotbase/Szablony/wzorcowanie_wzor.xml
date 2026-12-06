@@ -6,16 +6,19 @@
         MOC_DAWKI: "F1/WZOR-1/09.07.2026",
         DAWKA: "F1/WZOR-1/09.07.2026",
         EMISJA_POWIERZCHNIOWA: "F1/WZOR-2/09.07.2026",
+        SYGNALIZACJA_DAWKI: "F5/WZOR-1/11.06.2018",
     };
     let tytuly = {
         MOC_DAWKI: "WZORCOWANIE W ZAKRESIE\nMOCY DAWKI",
         DAWKA: "WZORCOWANIE ŹRÓDŁEM\nCs-137 - DAWKA",
         EMISJA_POWIERZCHNIOWA: "WZORCOWANIE W ZAKRESIE\nEMISJI POWIERZCHNIOWEJ",
+        SYGNALIZACJA_DAWKI: "WZORCOWANIE W ZAKRESIE\nSYGNALIZACJI DAWKI",
     };
     let literaArkusza = {
         MOC_DAWKI: "c",
         DAWKA: "c",
         EMISJA_POWIERZCHNIOWA: "s",
+        SYGNALIZACJA_DAWKI: "c",
     };
 
     /* --- Kolory --- */
@@ -25,7 +28,9 @@
     globalThis.$rm = "#7b97a9"; /* Ramki tabeli i strony  */
     globalThis.$nj = "#a3bbcb"; /* Nagłówek jasny */
 
-    tabela = tabela.filter(r => r.dolacz);
+    if (typ === 'DAWKA' || typ === 'MOC_DAWKI' || typ === 'EMISJA_POWIERZCHNIOWA') {
+        tabela = tabela.filter(r => r.dolacz);
+    }
 %>
 <document>
 
@@ -245,6 +250,8 @@
         infoWzorcowania = utils.include("wzorcowanie_wzor_info_moc_dawki.xml").trim();
     } else if (typ === 'DAWKA') {
         infoWzorcowania = utils.include("wzorcowanie_wzor_info_dawka.xml").trim();
+    } else if (typ === 'SYGNALIZACJA_DAWKI') {
+        infoWzorcowania = utils.include("wzorcowanie_wzor_info_sygnalizacja_dawki.xml").trim();
     } else {
         error("Nieznany typ wzorcowania: " + typ);
     }
@@ -301,6 +308,8 @@
         %><%= utils.include("wzorcowanie_wzor_moc_dawki.xml") %><%!
     } else if (typ === 'DAWKA') {
         %><%= utils.include("wzorcowanie_wzor_dawka.xml") %><%!
+    } else if (typ === 'SYGNALIZACJA_DAWKI') {
+        %><%= utils.include("wzorcowanie_wzor_sygnalizacja_dawki.xml") %><%!
     } else {
         error("Nieznany typ wzorcowania: " + typ);
     }

@@ -591,6 +591,48 @@ namespace DotBase
             {
                 MyMessageBox.Show("Nie podano wszystkich potrzebnych danych!", "Uwaga");
             }
+
+            var szablon = new Szablony.wzorcowanie_wzor();
+            szablon.typ = Szablony.wzorcowanie_wzor.Typ.SYGNALIZACJA_DAWKI;
+            szablon.jezyk = Jezyk.PL;
+            szablon.nrKarty = model.modelDanePodstawowe.nrKarty;
+            szablon.nrArkusza = model.modelDanePodstawowe.nrArkusza;
+            szablon.data = model.modelDanePodstawowe.data;
+            szablon.uwagi = textBox10.Text;
+
+            szablon.przyrzad.typ = model.modelDanePrzyrzadu.typ;
+            szablon.przyrzad.nrFabryczny = model.modelDanePrzyrzadu.nrFabryczny;
+            szablon.przyrzad.sondaTyp = model.modelDanePrzyrzadu.sondaTyp;
+            szablon.przyrzad.sondaNrFabryczny = model.modelDanePrzyrzadu.sondaNrFabryczny;
+            szablon.przyrzad.napiecieZasilaniaSondy = model.modelDanePrzyrzadu.napiecieZasilaniaSondy;
+
+            szablon.warunki.cisnienie = model.modelDaneWarunkow.cisnienie;
+            szablon.warunki.temperatura = model.modelDaneWarunkow.temperatura;
+            szablon.warunki.wilgotnosc = model.modelDaneWarunkow.wilgotnosc;
+            szablon.wykonal = model.modelDaneWspolczynnikow.wykonal;
+            szablon.sprawdzil = model.modelDaneWspolczynnikow.sprawdzil;
+
+            szablon.sygnalizacjaDawki.data = model.modelDanePodstawowe.data.ToShortDateString();
+            szablon.sygnalizacjaDawki.odleglosc = model.odleglosc;
+            szablon.sygnalizacjaDawki.zrodlo = model.zrodlo;
+            szablon.sygnalizacjaDawki.jednostka = model.jednostka.Replace("/h", "").Replace("/s", "").Replace("u", "\u03BC");
+
+            var wyniki = Dokumenty.ProtokolSygnalizacjaDawkiWyniki.Pobierz(
+                model.modelDanePodstawowe.data,
+                model.modelDanePodstawowe.nrKarty,
+                model.tabela);
+            foreach (var wynik in wyniki)
+            {
+                var wpis = new Szablony.wzorcowanie_wzor.SygnalizacjaDawkiWynik();
+                wpis.wartoscWzorcowa = wynik.wartoscWzorcowa;
+                wpis.wartosc = wynik.wartosc;
+                wpis.niepewnosc = wynik.niepewnosc;
+                wpis.wspolczynnik = wynik.wspolczynnik;
+                wpis.niepewnoscWspolczynnika = wynik.niepewnoscWspolczynnika;
+                szablon.sygnalizacjaDawki.wyniki.Add(wpis);
+            }
+
+            szablon.Generate(this);
         }
 
         //*******************************************************************************************************************

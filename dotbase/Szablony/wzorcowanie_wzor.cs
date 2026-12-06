@@ -14,6 +14,7 @@ namespace DotBase.Szablony
             MOC_DAWKI,
             DAWKA,
             EMISJA_POWIERZCHNIOWA,
+            SYGNALIZACJA_DAWKI,
         };
 
         public class Przyrzad
@@ -54,6 +55,24 @@ namespace DotBase.Szablony
             public string niepWspolczynnika;
         };
 
+        public class SygnalizacjaDawkiWynik
+        {
+            public string wartoscWzorcowa;
+            public string wartosc;
+            public string niepewnosc;
+            public string wspolczynnik;
+            public string niepewnoscWspolczynnika;
+        };
+
+        public class SygnalizacjaDawki
+        {
+            public string data;
+            public string odleglosc;
+            public string zrodlo;
+            public string jednostka;
+            public List<SygnalizacjaDawkiWynik> wyniki = new List<SygnalizacjaDawkiWynik>();
+        };
+
         public Typ typ;
         public string jednostka;
         public string wielkoscFizyczna;
@@ -78,6 +97,7 @@ namespace DotBase.Szablony
         public DataGridViewRowCollection obliczone;
         public EmisjaPow emisjaPow = new EmisjaPow();
         public Dawka dawka = new Dawka();
+        public SygnalizacjaDawki sygnalizacjaDawki = new SygnalizacjaDawki();
 
         protected override string FileName
         {
@@ -91,6 +111,8 @@ namespace DotBase.Szablony
                         return String.Format(@"..\Wyniki\Protokoly\MocDawki\{0}\{1}MocDawki{2}c.docx", DirGroup(nrKarty), nrKarty, nrArkusza);
                     case Typ.DAWKA:
                         return String.Format(@"..\Wyniki\Protokoly\Dawka\{0}\{1}Dawka{2}c.docx", DirGroup(nrKarty), nrKarty, nrArkusza);
+                    case Typ.SYGNALIZACJA_DAWKI:
+                        return String.Format(@"..\Wyniki\Protokoly\SygnalizacjaDawki\{0}\{1}SygnalizacjaDawki{2}c.docx", DirGroup(nrKarty), nrKarty, nrArkusza);
                     default:
                         throw new ApplicationException("Internal error");
                 }
@@ -123,7 +145,7 @@ namespace DotBase.Szablony
 
             metody = baza.Metody.SELECT().GET();
 
-            if (emisjaPow != null)
+            if (typ == Typ.EMISJA_POWIERZCHNIOWA && emisjaPow != null)
             {
                 emisjaPow.zrodlo = baza.zrodla_powierzchniowe
                     .SELECT()
