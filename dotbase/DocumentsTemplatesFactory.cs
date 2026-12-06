@@ -20,7 +20,6 @@ namespace DotBase
             SCIEZKA_PLIK_POMOCNICZY_SYGNALIZACJA_MOCY_DAWKI,
             SCIEZKA_PLIK_POMOCNICZY_SYGNALIZACJA_MOCY_DAWKI_OPIS,
 
-            SCIEZKA_KARTA_PRZYJECIA,
             SCIEZKA_MELDUNEK,
             SCIEZKA_PISMO_PRZEWODNIE,
             SCIEZKA_SWIADECTWO,
@@ -49,7 +48,6 @@ namespace DotBase
             m_templatePaths.Add(TemplateType.SCIEZKA_PLIK_POMOCNICZY_SYGNALIZACJA_MOCY_DAWKI, dpl.GetPath("SwiadectwoSzablonPlikiPomocnicze", jezyk) + "SygMocyDawki.txt");
             m_templatePaths.Add(TemplateType.SCIEZKA_PLIK_POMOCNICZY_SYGNALIZACJA_MOCY_DAWKI_OPIS, dpl.GetPath("SwiadectwoSzablonPlikiPomocnicze", jezyk) + "SygMocyDawkiOpis.txt");
 
-            m_templatePaths.Add(TemplateType.SCIEZKA_KARTA_PRZYJECIA, dpl.GetPath("KartaPrzyjeciaSzablon", jezyk) + "KartaPrzyjecia.html");
             m_templatePaths.Add(TemplateType.SCIEZKA_MELDUNEK, dpl.GetPath("MeldunekSzablon", jezyk) + "Meldunek.html");
             m_templatePaths.Add(TemplateType.SCIEZKA_PISMO_PRZEWODNIE, dpl.GetPath("PismoPrzewodnieSzablon", jezyk) + "PismoPrzewodnie.html");
             m_templatePaths.Add(TemplateType.SCIEZKA_SWIADECTWO, dpl.GetPath("SwiadectwoSzablon", jezyk) + "Swiadectwo.html");

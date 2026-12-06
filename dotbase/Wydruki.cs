@@ -25,7 +25,6 @@ namespace DotBase
             private readonly String SCIEZKA_PLIK_POMOCNICZY_SYGNALIZACJA_MOCY_DAWKI_OPIS;
             
             // pisma całościowe
-            private readonly String SCIEZKA_KARTA_PRZYJECIA;
             private readonly String SCIEZKA_MELDUNEK;
             private readonly String SCIEZKA_PISMO_PRZEWODNIE;
             private readonly String SCIEZKA_SWIADECTWO;
@@ -71,7 +70,6 @@ namespace DotBase
                 SCIEZKA_PLIK_POMOCNICZY_SYGNALIZACJA_MOCY_DAWKI_OPIS = _DocumentationPathsLoader.GetPath("SwiadectwoSzablonPlikiPomocnicze", jezyk) + "SygMocyDawkiOpis.txt";
 
                 // pliki całościowe
-                SCIEZKA_KARTA_PRZYJECIA = _DocumentationPathsLoader.GetPath("KartaPrzyjeciaSzablon", jezyk) + "KartaPrzyjecia.html";
                 SCIEZKA_MELDUNEK = _DocumentationPathsLoader.GetPath("MeldunekSzablon", jezyk) + "Meldunek.html";
                 SCIEZKA_PISMO_PRZEWODNIE = _DocumentationPathsLoader.GetPath("PismoPrzewodnieSzablon", jezyk) + "PismoPrzewodnie.html";
                 SCIEZKA_SWIADECTWO = _DocumentationPathsLoader.GetPath("SwiadectwoSzablon", jezyk) + "Swiadectwo.html";
@@ -175,9 +173,6 @@ namespace DotBase
             {
                 switch (typ)
                 {
-                    case StaleWzorcowan.stale.KARTA_PRZYJECIA:
-                        _AktualnaSciezka = SCIEZKA_KARTA_PRZYJECIA;
-                        break;
                     case StaleWzorcowan.stale.MELDUNEK:
                         _AktualnaSciezka = SCIEZKA_MELDUNEK;
                         break;
@@ -239,9 +234,6 @@ namespace DotBase
             {
                 switch (typ)
                 {
-                    case StaleWzorcowan.stale.KARTA_PRZYJECIA:
-                        _AktualnaSciezka = SCIEZKA_KARTA_PRZYJECIA;
-                        break;
                     case StaleWzorcowan.stale.MELDUNEK:
                         _AktualnaSciezka = SCIEZKA_MELDUNEK;
                         break;

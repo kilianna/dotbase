@@ -1,7 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <configuration>
   <!--Wszystkie ścieżki są ścieżkami względnymi w stosunku do pliku wykonywalnego DotBase.exe-->
-  <document type="KartaPrzyjeciaSzablon" path="../Szablony/KartaPrzyjecia/"/>
   <document type="SwiadectwoSzablon" path="../Szablony/Swiadectwo/"/>
   <document type="SwiadectwoSzablon-en" path="../Szablony/Swiadectwo-en/"/>
   <document type="MeldunekSzablon" path="../Szablony/Meldunek/"/>
@@ -14,7 +13,6 @@
   <document type="SwiadectwoSzablonPlikiPomocnicze" path="../Szablony/Swiadectwo/PlikiPomocnicze/"/>
   <document type="SwiadectwoSzablonPlikiPomocnicze-en" path="../Szablony/Swiadectwo-en/PlikiPomocnicze/"/>
 
-  <document type="KartaPrzyjeciaWynik" path="../Wyniki/KartaPrzyjecia/"/>
   <document type="SwiadectwoWynik" path="../Wyniki/Swiadectwo/"/>
   <document type="MeldunekWynik" path="../Wyniki/Meldunek/"/>
   <document type="PismoPrzewodnieWynik" path="../Wyniki/PismoPrzewodnie/"/>

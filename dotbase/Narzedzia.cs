@@ -92,7 +92,6 @@ namespace Narzedzia
             PLIK_POMOCNICZY_SYGNALIZACJA_MOCY_DAWKI,
             PLIK_POMOCNICZY_SYGNALIZACJA_MOCY_DAWKI_OPIS,
 
-            KARTA_PRZYJECIA,
             MELDUNEK,
             PISMO_PRZEWODNIE,
 

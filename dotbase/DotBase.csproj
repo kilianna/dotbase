@@ -277,7 +277,6 @@
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Protokol.cs" />
-    <Compile Include="KartaPrzyjeciaWydruki.cs" />
     <Compile Include="ProtokolSygnalizacjaDawki.cs" />
     <Compile Include="ProtokolMocDawki.cs" />
     <Compile Include="ProtokolyKalibracyjne.cs" />

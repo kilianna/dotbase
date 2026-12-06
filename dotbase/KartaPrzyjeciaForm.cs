@@ -15,7 +15,6 @@ namespace DotBase
         bool _bTrybPrzegladaniaOrazEdycji;
         KartaPrzyjecia _KartaPrzyjecia;
         PrzyrzadForm _Przyrzad;
-        DocumentationPathsLoader _DocumentationPathsLoader = new DocumentationPathsLoader();
 
         int poprzedieIdKarty;
 
@@ -98,16 +97,6 @@ namespace DotBase
             {
                 button4.Enabled = false;
             }
-        }
-
-        //---------------------------------------------------------
-        private void button1_Click(object sender, EventArgs e)
-        //---------------------------------------------------------
-        {
-            string SCIEZKA_DO_ZAPISU = _DocumentationPathsLoader.GetPath("KartaPrzyjeciaWynik", Jezyk.PL) + numericUpDown1.Value.ToString() + "KartaPrzyjecia.html";
-
-            Dokumenty.KartaPrzyjecia protokol = new Dokumenty.KartaPrzyjecia(numericUpDown1.Value.ToString());
-            protokol.generateDocument(SCIEZKA_DO_ZAPISU);
         }
 
         //---------------------------------------------------------
