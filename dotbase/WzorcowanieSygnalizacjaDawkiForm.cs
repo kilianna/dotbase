@@ -603,6 +603,7 @@ namespace DotBase
 
             szablon.przyrzad.typ = model.modelDanePrzyrzadu.typ;
             szablon.przyrzad.nrFabryczny = model.modelDanePrzyrzadu.nrFabryczny;
+            szablon.przyrzad.inneNastawy = model.modelDanePrzyrzadu.inneNastawy;
             szablon.przyrzad.sondaTyp = model.modelDanePrzyrzadu.sondaTyp;
             szablon.przyrzad.sondaNrFabryczny = model.modelDanePrzyrzadu.sondaNrFabryczny;
             szablon.przyrzad.napiecieZasilaniaSondy = model.modelDanePrzyrzadu.napiecieZasilaniaSondy;
