@@ -592,6 +592,55 @@ namespace DotBase
             {
                 MyMessageBox.Show("Nie podano wszystkich potrzebnych danych!", "Uwaga");
             }
+
+            var szablon = new Szablony.wzorcowanie_wzor();
+            szablon.typ = Szablony.wzorcowanie_wzor.Typ.SYGNALIZACJA_MOCY_DAWKI;
+            szablon.jezyk = Jezyk.PL;
+            szablon.nrKarty = dataModel.modelDanePodstawowe.nrKarty;
+            szablon.nrArkusza = dataModel.modelDanePodstawowe.nrArkusza;
+            szablon.data = dataModel.modelDanePodstawowe.data;
+
+            szablon.przyrzad.typ = dataModel.modelDanePrzyrzadu.typ;
+            szablon.przyrzad.nrFabryczny = dataModel.modelDanePrzyrzadu.nrFabryczny;
+            szablon.przyrzad.sondaTyp = dataModel.modelDanePrzyrzadu.sondaTyp;
+            szablon.przyrzad.sondaNrFabryczny = dataModel.modelDanePrzyrzadu.sondaNrFabryczny;
+            szablon.przyrzad.napiecieZasilaniaSondy = dataModel.modelDanePrzyrzadu.napiecieZasilaniaSondy;
+
+            szablon.warunki.cisnienie = dataModel.modelDaneWarunkow.cisnienie;
+            szablon.warunki.temperatura = dataModel.modelDaneWarunkow.temperatura;
+            szablon.warunki.wilgotnosc = dataModel.modelDaneWarunkow.wilgotnosc;
+            szablon.wykonal = dataModel.modelDaneWspolczynnikow.wykonal;
+            szablon.sprawdzil = dataModel.modelDaneWspolczynnikow.sprawdzil;
+
+            szablon.sygnalizacjaMocyDawki.opis = radioButton2.Checked;
+            szablon.sygnalizacjaMocyDawki.numerFormularza = radioButton2.Checked
+                ? "F3/WZOR-1/11.06.2018"
+                : "F4/WZOR-1/11.06.2018";
+
+            if (radioButton2.Checked)
+            {
+                szablon.sygnalizacjaMocyDawki.uwagiWzorcowe = dataModel.uwagiWzorcowe;
+            }
+            else
+            {
+                szablon.sygnalizacjaMocyDawki.jednostka = dataModel.jednostka;
+                var wyniki = Dokumenty.ProtokolSygMocyDawkiWyniki.Pobierz(
+                    dataModel.modelDanePodstawowe.data,
+                    dataModel.modelDanePodstawowe.nrKarty,
+                    dataModel.dataGridView);
+                foreach (var wynik in wyniki)
+                {
+                    var wpis = new Szablony.wzorcowanie_wzor.SygnalizacjaMocyDawkiWynik();
+                    wpis.prog = wynik.prog;
+                    wpis.wartosc = wynik.wartosc;
+                    wpis.niepewnosc = wynik.niepewnosc;
+                    wpis.wspolczynnik = wynik.wspolczynnik;
+                    wpis.niepewnoscWspolczynnika = wynik.niepewnoscWspolczynnika;
+                    szablon.sygnalizacjaMocyDawki.wyniki.Add(wpis);
+                }
+            }
+
+            szablon.Generate(this);
         }
 
         //****************************************************************************************

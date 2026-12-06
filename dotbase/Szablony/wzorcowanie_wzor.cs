@@ -15,6 +15,7 @@ namespace DotBase.Szablony
             DAWKA,
             EMISJA_POWIERZCHNIOWA,
             SYGNALIZACJA_DAWKI,
+            SYGNALIZACJA_MOCY_DAWKI,
         };
 
         public class Przyrzad
@@ -73,6 +74,24 @@ namespace DotBase.Szablony
             public List<SygnalizacjaDawkiWynik> wyniki = new List<SygnalizacjaDawkiWynik>();
         };
 
+        public class SygnalizacjaMocyDawkiWynik
+        {
+            public string prog;
+            public string wartosc;
+            public string niepewnosc;
+            public string wspolczynnik;
+            public string niepewnoscWspolczynnika;
+        };
+
+        public class SygnalizacjaMocyDawki
+        {
+            public bool opis;
+            public string uwagiWzorcowe;
+            public string jednostka;
+            public string numerFormularza;
+            public List<SygnalizacjaMocyDawkiWynik> wyniki = new List<SygnalizacjaMocyDawkiWynik>();
+        };
+
         public Typ typ;
         public string jednostka;
         public string wielkoscFizyczna;
@@ -98,6 +117,7 @@ namespace DotBase.Szablony
         public EmisjaPow emisjaPow = new EmisjaPow();
         public Dawka dawka = new Dawka();
         public SygnalizacjaDawki sygnalizacjaDawki = new SygnalizacjaDawki();
+        public SygnalizacjaMocyDawki sygnalizacjaMocyDawki = new SygnalizacjaMocyDawki();
 
         protected override string FileName
         {
@@ -113,6 +133,8 @@ namespace DotBase.Szablony
                         return String.Format(@"..\Wyniki\Protokoly\Dawka\{0}\{1}Dawka{2}c.docx", DirGroup(nrKarty), nrKarty, nrArkusza);
                     case Typ.SYGNALIZACJA_DAWKI:
                         return String.Format(@"..\Wyniki\Protokoly\SygnalizacjaDawki\{0}\{1}SygnalizacjaDawki{2}c.docx", DirGroup(nrKarty), nrKarty, nrArkusza);
+                    case Typ.SYGNALIZACJA_MOCY_DAWKI:
+                        return String.Format(@"..\Wyniki\Protokoly\SygnalizacjaMocyDawki\{0}\{1}SygnalizacjaMocyDawki{2}c.docx", DirGroup(nrKarty), nrKarty, nrArkusza);
                     default:
                         throw new ApplicationException("Internal error");
                 }

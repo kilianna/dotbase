@@ -7,18 +7,21 @@
         DAWKA: "F1/WZOR-1/09.07.2026",
         EMISJA_POWIERZCHNIOWA: "F1/WZOR-2/09.07.2026",
         SYGNALIZACJA_DAWKI: "F5/WZOR-1/11.06.2018",
+        SYGNALIZACJA_MOCY_DAWKI: "F4/WZOR-1/11.06.2018",
     };
     let tytuly = {
         MOC_DAWKI: "WZORCOWANIE W ZAKRESIE\nMOCY DAWKI",
         DAWKA: "WZORCOWANIE ŹRÓDŁEM\nCs-137 - DAWKA",
         EMISJA_POWIERZCHNIOWA: "WZORCOWANIE W ZAKRESIE\nEMISJI POWIERZCHNIOWEJ",
         SYGNALIZACJA_DAWKI: "WZORCOWANIE W ZAKRESIE\nSYGNALIZACJI DAWKI",
+        SYGNALIZACJA_MOCY_DAWKI: "WZORCOWANIE W ZAKRESIE\nSYGNALIZACJI MOCY DAWKI",
     };
     let literaArkusza = {
         MOC_DAWKI: "c",
         DAWKA: "c",
         EMISJA_POWIERZCHNIOWA: "s",
         SYGNALIZACJA_DAWKI: "c",
+        SYGNALIZACJA_MOCY_DAWKI: "c",
     };
 
     /* --- Kolory --- */
@@ -60,7 +63,7 @@
     <!-- STOPKA -->
     <footer>
       <p tabs="0.7cm, 17.5cm right" background="<% $ct %>">
-        <tab/><b color="white"><% numeryFormularzy[typ] %><tab/>Strona <page-number/> z <total-pages/></b>
+        <tab/><b color="white"><% typ === 'SYGNALIZACJA_MOCY_DAWKI' ? sygnalizacjaMocyDawki.numerFormularza : numeryFormularzy[typ] %><tab/>Strona <page-number/> z <total-pages/></b>
       </p>
     </footer>
 
@@ -252,6 +255,8 @@
         infoWzorcowania = utils.include("wzorcowanie_wzor_info_dawka.xml").trim();
     } else if (typ === 'SYGNALIZACJA_DAWKI') {
         infoWzorcowania = utils.include("wzorcowanie_wzor_info_sygnalizacja_dawki.xml").trim();
+    } else if (typ === 'SYGNALIZACJA_MOCY_DAWKI') {
+        infoWzorcowania = '';
     } else {
         error("Nieznany typ wzorcowania: " + typ);
     }
@@ -310,6 +315,8 @@
         %><%= utils.include("wzorcowanie_wzor_dawka.xml") %><%!
     } else if (typ === 'SYGNALIZACJA_DAWKI') {
         %><%= utils.include("wzorcowanie_wzor_sygnalizacja_dawki.xml") %><%!
+    } else if (typ === 'SYGNALIZACJA_MOCY_DAWKI') {
+        %><%= utils.include("wzorcowanie_wzor_sygnalizacja_mocy_dawki.xml") %><%!
     } else {
         error("Nieznany typ wzorcowania: " + typ);
     }
@@ -317,6 +324,7 @@
 
     <p>&nbsp;</p>
 
+    <%! if (typ !== 'SYGNALIZACJA_DAWKI' && typ !== 'SYGNALIZACJA_MOCY_DAWKI') { %>
     <!-- TABELA: UWAGI -->
     <table>
         <tc width="18.2cm"/>
@@ -332,6 +340,7 @@
             <td:kom><%= simpleHtml(uwagi) %></td:kom>
         </tr>
     </table>
+    <%! } %>
 
     <p>&nbsp;</p>
 
