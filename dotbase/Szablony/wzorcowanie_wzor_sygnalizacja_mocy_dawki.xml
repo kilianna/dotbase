@@ -26,8 +26,8 @@
     <tc width="7.4cm"/>
     <tc width="5.4cm"/>
     <tr>
-        <td:head margin="1.8mm 1mm" background="<% $nj %>"><p align="center"><font face="Aptos Narrow">Ustawiony próg<br/><% escape(sygnalizacjaMocyDawki.jednostka) %></font></p></td:head>
-        <td:head margin="1.8mm 1mm" background="<% $nj %>"><p align="center"><font face="Aptos Narrow">Rzeczywiste wartości przy których włączona zostaje sygnalizacja ostrzegawcza<br/><% escape(sygnalizacjaMocyDawki.jednostka) %></font></p></td:head>
+        <td:head margin="1.8mm 1mm" background="<% $nj %>"><p align="center"><font face="Aptos Narrow">Ustawiony próg<br/><% escape(jednostka) %></font></p></td:head>
+        <td:head margin="1.8mm 1mm" background="<% $nj %>"><p align="center"><font face="Aptos Narrow">Rzeczywiste wartości przy których włączona zostaje sygnalizacja ostrzegawcza<br/><% escape(jednostka) %></font></p></td:head>
         <td:head margin="1.8mm 1mm" background="<% $nj %>"><p align="center"><font face="Aptos Narrow">Wartość współczynnika poprawkowego</font></p></td:head>
     </tr>
     <%!

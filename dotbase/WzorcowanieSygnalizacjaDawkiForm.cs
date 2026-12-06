@@ -598,6 +598,7 @@ namespace DotBase
             szablon.nrKarty = model.modelDanePodstawowe.nrKarty;
             szablon.nrArkusza = model.modelDanePodstawowe.nrArkusza;
             szablon.data = model.modelDanePodstawowe.data;
+            szablon.jednostka = model.jednostka;
             szablon.uwagi = textBox10.Text;
 
             szablon.przyrzad.typ = model.modelDanePrzyrzadu.typ;
@@ -615,8 +616,6 @@ namespace DotBase
             szablon.sygnalizacjaDawki.data = model.modelDanePodstawowe.data.ToShortDateString();
             szablon.sygnalizacjaDawki.odleglosc = model.odleglosc;
             szablon.sygnalizacjaDawki.zrodlo = model.zrodlo;
-            szablon.sygnalizacjaDawki.jednostka = model.jednostka.Replace("/h", "").Replace("/s", "").Replace("u", "\u03BC");
-
             var wyniki = Dokumenty.ProtokolSygnalizacjaDawkiWyniki.Pobierz(
                 model.modelDanePodstawowe.data,
                 model.modelDanePodstawowe.nrKarty,

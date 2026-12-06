@@ -70,7 +70,6 @@ namespace DotBase.Szablony
             public string data;
             public string odleglosc;
             public string zrodlo;
-            public string jednostka;
             public List<SygnalizacjaDawkiWynik> wyniki = new List<SygnalizacjaDawkiWynik>();
         };
 
@@ -87,8 +86,6 @@ namespace DotBase.Szablony
         {
             public bool opis;
             public string uwagiWzorcowe;
-            public string jednostka;
-            public string numerFormularza;
             public List<SygnalizacjaMocyDawkiWynik> wyniki = new List<SygnalizacjaMocyDawkiWynik>();
         };
 

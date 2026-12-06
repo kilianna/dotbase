@@ -599,6 +599,7 @@ namespace DotBase
             szablon.nrKarty = dataModel.modelDanePodstawowe.nrKarty;
             szablon.nrArkusza = dataModel.modelDanePodstawowe.nrArkusza;
             szablon.data = dataModel.modelDanePodstawowe.data;
+            szablon.jednostka = dataModel.jednostka;
 
             szablon.przyrzad.typ = dataModel.modelDanePrzyrzadu.typ;
             szablon.przyrzad.nrFabryczny = dataModel.modelDanePrzyrzadu.nrFabryczny;
@@ -611,11 +612,9 @@ namespace DotBase
             szablon.warunki.wilgotnosc = dataModel.modelDaneWarunkow.wilgotnosc;
             szablon.wykonal = dataModel.modelDaneWspolczynnikow.wykonal;
             szablon.sprawdzil = dataModel.modelDaneWspolczynnikow.sprawdzil;
+            szablon.uwagi = dataModel.modelDaneWarunkow.uwagi;
 
             szablon.sygnalizacjaMocyDawki.opis = radioButton2.Checked;
-            szablon.sygnalizacjaMocyDawki.numerFormularza = radioButton2.Checked
-                ? "F3/WZOR-1/11.06.2018"
-                : "F4/WZOR-1/11.06.2018";
 
             if (radioButton2.Checked)
             {
@@ -623,7 +622,6 @@ namespace DotBase
             }
             else
             {
-                szablon.sygnalizacjaMocyDawki.jednostka = dataModel.jednostka;
                 var wyniki = Dokumenty.ProtokolSygMocyDawkiWyniki.Pobierz(
                     dataModel.modelDanePodstawowe.data,
                     dataModel.modelDanePodstawowe.nrKarty,
