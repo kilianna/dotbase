@@ -352,7 +352,7 @@
     <value>17, 17</value>
   </metadata>
   <data name="eksportujDlg.Filter" xml:space="preserve">
-    <value>Baza danych|*.mdb</value>
+    <value>Baza danych|*.accdb</value>
   </data>
   <data name="eksportujDlg.Title" xml:space="preserve">
     <value>Eksportuj...</value>

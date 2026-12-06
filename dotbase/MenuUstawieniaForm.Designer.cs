@@ -90,7 +90,7 @@
             // 
             // eksportujDlg
             // 
-            this.eksportujDlg.DefaultExt = "mdb";
+            this.eksportujDlg.DefaultExt = "accdb";
             resources.ApplyResources(this.eksportujDlg, "eksportujDlg");
             // 
             // MenuUstawieniaForm

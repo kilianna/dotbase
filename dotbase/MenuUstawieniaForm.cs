@@ -190,6 +190,79 @@ namespace DotBase
             dane.Dispose();
             adapter.Dispose();
             polecenie.Dispose();
+
+            polecenie = manager.command(@"SELECT ID_zlecenia, Nazwa_platnika, Adres_platnika, NIP_platnika, Nr_zlecenia_klienta FROM Zlecenia");
+            adapter = new OleDbDataAdapter(polecenie);
+            dane = new DataTable();
+            adapter.Fill(dane);
+            var kolumnyZlecenia = new[] { "Nazwa_platnika", "Adres_platnika", "NIP_platnika", "Nr_zlecenia_klienta" };
+            for (int i = 0; i < dane.Rows.Count; i++)
+            {
+                int? id = dane.Rows[i].Field<int?>(0);
+                var rnd = new Random(id ?? i + 1);
+                var zamienniki = new[]
+                {
+                    loremIpsum(3, 6, id ?? i + 1, rnd),
+                    loremIpsum(1, 2, 0, rnd) + " " + rnd.Next(10, 300) + "\r\n"
+                        + rnd.Next(10, 99) + "-" + rnd.Next(100, 999) + " " + loremIpsum(1, 2, 0, rnd),
+                    rnd.Next(10000000, 99999999).ToString(),
+                    loremIpsum(1, 2, 0, rnd) + "-" + rnd.Next(1000, 10000)
+                };
+                var set = new StringBuilder();
+                var wartosci = new List<string>();
+                for (int j = 0; j < kolumnyZlecenia.Length; j++)
+                {
+                    if (!string.IsNullOrWhiteSpace(Convert.ToString(dane.Rows[i][j + 1])))
+                    {
+                        if (set.Length > 0)
+                            set.Append(", ");
+                        set.Append(kolumnyZlecenia[j]).Append(" = ?");
+                        wartosci.Add(zamienniki[j]);
+                    }
+                }
+                if (set.Length > 0)
+                {
+                    var warunek = new StringBuilder();
+                    var wartosciWarunku = new List<string>();
+                    if (id.HasValue)
+                    {
+                        warunek.Append("ID_zlecenia = ?");
+                        wartosciWarunku.Add(id.Value.ToString());
+                    }
+                    else
+                    {
+                        warunek.Append("ID_zlecenia IS NULL");
+                        for (int j = 0; j < kolumnyZlecenia.Length; j++)
+                        {
+                            object wartosc = dane.Rows[i][j + 1];
+                            warunek.Append(" AND ").Append(kolumnyZlecenia[j]);
+                            if (wartosc == DBNull.Value)
+                                warunek.Append(" IS NULL");
+                            else
+                            {
+                                warunek.Append(" = ?");
+                                wartosciWarunku.Add(Convert.ToString(wartosc));
+                            }
+                        }
+                    }
+                    using (var polecenie2 = manager.command("UPDATE Zlecenia SET " + set + " WHERE " + warunek))
+                    {
+                        for (int j = 0; j < wartosci.Count; j++)
+                            addParameter(j, polecenie2, wartosci[j]);
+                        if (id.HasValue)
+                            addParameter(wartosci.Count, polecenie2, id.Value);
+                        else
+                        {
+                            for (int j = 0; j < wartosciWarunku.Count; j++)
+                                addParameter(wartosci.Count + j, polecenie2, wartosciWarunku[j]);
+                        }
+                        polecenie2.ExecuteNonQuery();
+                    }
+                }
+            }
+            dane.Dispose();
+            adapter.Dispose();
+            polecenie.Dispose();
         }
 
         private void addParameter(int id, OleDbCommand polecenie, string value)
