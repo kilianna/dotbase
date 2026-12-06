@@ -127,6 +127,13 @@ Build zapisuje pliki do `dotbase/bin/Release` i `dotbase/obj` (ignorowane przez 
 - Przy zmianach współbieżności sprawdź blokadę i zachowanie przy błędzie na testowym współdzielonym pliku; nie symuluj tego na bazie produkcyjnej.
 - Po buildzie sprawdź `git status` i diff. Nie dodawaj wyników, lokalnych baz, plików użytkowników, raportów, zrzutów, logów, plików JSON generowanych w DEBUG ani zawartości `dist` do commita.
 
+### Testy UI sterowane przez agenta
+
+- Testowanie UI przez Computer Use wymaga interaktywnej sesji Windows i jest powolne. Wykonuj je **wyłącznie wtedy, gdy użytkownik wyraźnie o to poprosi**; w pozostałych przypadkach wystarczy build i dostępne testy automatyczne.
+- Uruchamiaj testy tylko na zatwierdzonej, odizolowanej kopii `.accdb` wraz z pasującym `.usr`, z wymaganym 32-bitowym dostawcą ACE. Nie loguj się do bazy produkcyjnej. Nie zapisuj podanych przez użytkownika danych logowania.
+- Dla testu UI uruchamiaj `dotbase/bin/Debug/DotBase.exe` z katalogiem roboczym ustawionym na `dotbase/bin/Debug`. `DocumentationPathsLoader` szuka `PathConfig.xml` względem `Directory.GetCurrentDirectory()`, a nie katalogu EXE. Uruchomienie EXE bez ustawienia katalogu roboczego może więc szukać pliku w katalogu agenta i zgłosić, że go nie ma. W tej konfiguracji sprawdzonym sposobem jest otworzenie folderu `dotbase/bin/Debug` w Eksploratorze i uruchomienie z niego `DotBase.exe`; skrót powinien mieć pole „Rozpocznij w” ustawione na ten folder.
+- Wykonuj tylko scenariusz wskazany przez użytkownika. Weryfikuj rezultat w interfejsie i w wygenerowanym dokumencie, jeśli dotyczy; nie zapisuj zmian biznesowych, chyba że scenariusz tego wymaga. Jeśli pojawi się pytanie o nadpisanie istniejącego pliku, nie potwierdzaj go bez wyraźnej zgody użytkownika. Jeśli aplikacja informuje, że wygenerowany dokument jest identyczny z istniejącym i proponuje otwarcie poprzedniego, zgłoś to użytkownikowi i nie traktuj tego jako nadpisania.
+
 ## Zasady edycji
 
 - Edytuj logikę formularzy w plikach `*.cs`; pliki `*.Designer.cs` i `.resx` są powiązane z WinForms Designerem i zmieniaj je tylko wtedy, gdy zadanie dotyczy interfejsu.
