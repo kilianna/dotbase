@@ -24,17 +24,17 @@ namespace DotBase
             
             _WzorcowanieSygDawki = new WzorcowanieSygDawki(idKarty, SYGNALIZACJA_DAWKI);
 
-            comboBox1.SelectedIndexChanged += new System.EventHandler(comboBox1_SelectedIndexChanged);
-            comboBox2.SelectedIndexChanged += new System.EventHandler(comboBox2_SelectedIndexChanged);
+            typSondyCombo.SelectedIndexChanged += new System.EventHandler(typSondyCombo_SelectedIndexChanged);
+            numerFabrycznySondyCombo.SelectedIndexChanged += new System.EventHandler(numerFabrycznySondyCombo_SelectedIndexChanged);
 
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(ZamykanieOkna);
 
-            textBox11.Text = Properties.Settings.Default.Wykonal;
-            textBox12.Text = Properties.Settings.Default.Sprawdzil;
+            wykonalText.Text = Properties.Settings.Default.Wykonal;
+            sprawdzilText.Text = Properties.Settings.Default.Sprawdzil;
         }
 
         //---------------------------------------------------------------
-        private void button4_Click(object sender, EventArgs e)
+        private void obliczBtn_Click(object sender, EventArgs e)
         //---------------------------------------------------------------
         {
             LiczCzasWzorcowy();
@@ -47,31 +47,31 @@ namespace DotBase
             if (false == SprawdzPoprawnoscDanych())
                 return false;
 
-            if (false == _WzorcowanieSygDawki.PrzygotujDaneOgolneDoZapisu(textBox1.Text, textBox2.Text, dateTimePicker1.Value, NadpisywanieStarychDanych))
+            if (false == _WzorcowanieSygDawki.PrzygotujDaneOgolneDoZapisu(numerKartyText.Text, numerArkuszaText.Text, dataWzorcowaniaDateTime.Value, NadpisywanieStarychDanych))
             {
                 MyMessageBox.Show("Dane ogólne są błędne.", "Uwaga");
                 return false;
             }
 
-            if (false == _WzorcowanieSygDawki.PrzygotujDanePrzyrzaduDoZapisu(textBox3.Text, textBox4.Text, textBox6.Text, textBox5.Text, comboBox1.Text, comboBox2.Text))
+            if (false == _WzorcowanieSygDawki.PrzygotujDanePrzyrzaduDoZapisu(typDozymetruText.Text, numerFabrycznyDozymetruText.Text, napiecieZasilaniaSondyText.Text, inneNastawyText.Text, typSondyCombo.Text, numerFabrycznySondyCombo.Text))
             {
                 MyMessageBox.Show("Dane przyrządu są błędne.", "Uwaga");
                 return false;
             }
 
-            if (false == _WzorcowanieSygDawki.PrzygotujDaneWarunkowDoZapisu(textBox7.Text, textBox8.Text, textBox9.Text, textBox10.Text))
+            if (false == _WzorcowanieSygDawki.PrzygotujDaneWarunkowDoZapisu(cisnienieText.Text, temperaturaText.Text, wilgotnoscText.Text, uwagiText.Text))
             {
                 MyMessageBox.Show("Dane warunków są błędne.", "Uwaga");
                 return false;
             }
 
-            if (false == _WzorcowanieSygDawki.PrzygotujDaneWzorcowoPomiaroweDoZapisu(ref dataGridView1, comboBox3.Text, textBox15.Text, textBox14.Text, comboBox4.Text))
+            if (false == _WzorcowanieSygDawki.PrzygotujDaneWzorcowoPomiaroweDoZapisu(ref wynikiWzorcowaniaDataGrid, protokolCombo.Text, zrodloText.Text, odlegloscText.Text, jednostkaCombo.Text))
             {
                 MyMessageBox.Show("Dane wzorcowo-pomiarowe są błędne.", "Uwaga");
                 return false;
             }
 
-            if (false == _WzorcowanieSygDawki.PrzygotujDaneProtokolowDoZapisu(textBox11.Text, textBox12.Text, checkBox1.Checked))
+            if (false == _WzorcowanieSygDawki.PrzygotujDaneProtokolowDoZapisu(wykonalText.Text, sprawdzilText.Text, dolaczDoSwiadectwaCheck.Checked))
             {
                 MyMessageBox.Show("Dane współczynników są błędne.", "Uwaga");
                 return false;
@@ -81,28 +81,28 @@ namespace DotBase
         }
 
         //---------------------------------------------------------------
-        void comboBox1_SelectedIndexChanged(Object sender, EventArgs args)
+        void typSondyCombo_SelectedIndexChanged(Object sender, EventArgs args)
         //---------------------------------------------------------------
         {
-            comboBox2.SelectedIndex = comboBox1.SelectedIndex;
+            numerFabrycznySondyCombo.SelectedIndex = typSondyCombo.SelectedIndex;
         }
 
         //---------------------------------------------------------------
-        void comboBox2_SelectedIndexChanged(Object sender, EventArgs args)
+        void numerFabrycznySondyCombo_SelectedIndexChanged(Object sender, EventArgs args)
         //---------------------------------------------------------------
         {
-            comboBox1.SelectedIndex = comboBox2.SelectedIndex;
+            typSondyCombo.SelectedIndex = numerFabrycznySondyCombo.SelectedIndex;
         }
 
         //---------------------------------------------------------------
-        private void comboBox3_SelectedIndexChanged(object sender, EventArgs e)
+        private void protokolCombo_SelectedIndexChanged(object sender, EventArgs e)
         //---------------------------------------------------------------
         {
             LiczCzasWzorcowy();
         }
 
         //---------------------------------------------------------------
-        private void comboBox4_SelectedIndexChanged(object sender, EventArgs e)
+        private void jednostkaCombo_SelectedIndexChanged(object sender, EventArgs e)
         //---------------------------------------------------------------
         {
             LiczCzasWzorcowy();
@@ -112,19 +112,19 @@ namespace DotBase
         private void CzyscOkno()
         //---------------------------------------------------------------
         {
-            textBox5.Text = textBox6.Text = "nie dotyczy";
-            comboBox1.Text = comboBox2.Text = "";
-            textBox7.Text = textBox8.Text = textBox9.Text = "0";
-            textBox10.Text = "brak";
-            textBox14.Text = textBox15.Text = "0";
-            comboBox3.Text = comboBox4.Text = "";
-            dataGridView1.Rows.Clear();
-            textBox11.Clear();
-            textBox12.Text = "P. Bilski";
-            checkBox1.Checked = true;
+            inneNastawyText.Text = napiecieZasilaniaSondyText.Text = "nie dotyczy";
+            typSondyCombo.Text = numerFabrycznySondyCombo.Text = "";
+            cisnienieText.Text = temperaturaText.Text = wilgotnoscText.Text = "0";
+            uwagiText.Text = "brak";
+            odlegloscText.Text = zrodloText.Text = "0";
+            protokolCombo.Text = jednostkaCombo.Text = "";
+            wynikiWzorcowaniaDataGrid.Rows.Clear();
+            wykonalText.Clear();
+            sprawdzilText.Text = "P. Bilski";
+            dolaczDoSwiadectwaCheck.Checked = true;
 
-            textBox11.Text = Properties.Settings.Default.Wykonal;
-            textBox12.Text = Properties.Settings.Default.Sprawdzil;
+            wykonalText.Text = Properties.Settings.Default.Wykonal;
+            sprawdzilText.Text = Properties.Settings.Default.Sprawdzil;
         }
 
         //---------------------------------------------------------------
@@ -133,19 +133,19 @@ namespace DotBase
         {
             if (_WzorcowanieSygDawki.Inicjalizuj())
             {
-                textBox1.Text = _WzorcowanieSygDawki.IdKarty.ToString();
-                textBox2.Text = _WzorcowanieSygDawki.IdArkusza.ToString();
+                numerKartyText.Text = _WzorcowanieSygDawki.IdKarty.ToString();
+                numerArkuszaText.Text = _WzorcowanieSygDawki.IdArkusza.ToString();
                 UstawDzisiejszaDate();
                 WyswietlDane();
                 return true;
             }
             else
             {
-                textBox1.Text = _WzorcowanieSygDawki.IdKarty.ToString();
-                textBox2.Text = _WzorcowanieSygDawki.IdArkusza.ToString();
+                numerKartyText.Text = _WzorcowanieSygDawki.IdKarty.ToString();
+                numerArkuszaText.Text = _WzorcowanieSygDawki.IdArkusza.ToString();
                 UstawDzisiejszaDate();
                 WyswietlDanePodstawowe();
-                comboBox3.SelectedItem = comboBox3.Items[comboBox3.Items.Count - 1];
+                protokolCombo.SelectedItem = protokolCombo.Items[protokolCombo.Items.Count - 1];
                 return true;
             }
         }
@@ -158,10 +158,10 @@ namespace DotBase
 
             if (progi != null)
             {
-                List<double> wyniki = _WzorcowanieSygDawki.LiczCzasWzorcowy(N.doubleParse(textBox14.Text), Int32.Parse(textBox15.Text), comboBox3.Text, comboBox4.Text, progi, dateTimePicker1.Value);
+                List<double> wyniki = _WzorcowanieSygDawki.LiczCzasWzorcowy(N.doubleParse(odlegloscText.Text), Int32.Parse(zrodloText.Text), protokolCombo.Text, jednostkaCombo.Text, progi, dataWzorcowaniaDateTime.Value);
 
                 for (UInt16 i = 0; i < wyniki.Count; ++i)
-                    dataGridView1.Rows[i].Cells["tWzorcowy"].Value = wyniki[i].ToString("0.0");      
+                    wynikiWzorcowaniaDataGrid.Rows[i].Cells["czasWzorcowyCol"].Value = wyniki[i].ToString("0.0");      
                 
             }
 
@@ -170,22 +170,22 @@ namespace DotBase
             if (progi != null && czas != null)
             {
                 List<double>[] wyniki;
-                if (N.proceduraOd20230915(dateTimePicker1.Value))
+                if (N.proceduraOd20230915(dataWzorcowaniaDateTime.Value))
                 {
-                    wyniki = _WzorcowanieSygDawki.LiczWartoscRzecyzwistaOd20230915(N.doubleParse(textBox14.Text), Int32.Parse(textBox15.Text), comboBox3.Text, comboBox4.Text, czas, progi, dateTimePicker1.Value);
+                    wyniki = _WzorcowanieSygDawki.LiczWartoscRzecyzwistaOd20230915(N.doubleParse(odlegloscText.Text), Int32.Parse(zrodloText.Text), protokolCombo.Text, jednostkaCombo.Text, czas, progi, dataWzorcowaniaDateTime.Value);
                 }
                 else
                 {
-                    wyniki = _WzorcowanieSygDawki.LiczWartoscRzecyzwistaOld(N.doubleParse(textBox14.Text), Int32.Parse(textBox15.Text), comboBox3.Text, comboBox4.Text, czas, dateTimePicker1.Value);
+                    wyniki = _WzorcowanieSygDawki.LiczWartoscRzecyzwistaOld(N.doubleParse(odlegloscText.Text), Int32.Parse(zrodloText.Text), protokolCombo.Text, jednostkaCombo.Text, czas, dataWzorcowaniaDateTime.Value);
                 }
 
                 for (UInt16 i = 0; i < wyniki[0].Count; ++i)
                 {
-                    dataGridView1.Rows[i].Cells["wartRzeczywista"].Value = wyniki[0][i].ToString("0.00");
-                    dataGridView1.Rows[i].Cells["Niepewnosc"].Value = wyniki[1][i].ToString("0.00");
-                    dataGridView1.Rows[i].Cells["Wspolczynnik"].Value = wyniki[2][i].ToString("0.00");
-                    dataGridView1.Rows[i].Cells["Niepewnosc_wsp"].Value = wyniki[3][i].ToString("0.00");
-                    podswietlNaCzerwono(dataGridView1.Rows[i].Cells, wyniki[2][i], wyniki[3][i]);
+                    wynikiWzorcowaniaDataGrid.Rows[i].Cells["wartoscRzeczywistaCol"].Value = wyniki[0][i].ToString("0.00");
+                    wynikiWzorcowaniaDataGrid.Rows[i].Cells["niepewnoscCol"].Value = wyniki[1][i].ToString("0.00");
+                    wynikiWzorcowaniaDataGrid.Rows[i].Cells["wspolczynnikCol"].Value = wyniki[2][i].ToString("0.00");
+                    wynikiWzorcowaniaDataGrid.Rows[i].Cells["niepewnoscWspolczynnikaCol"].Value = wyniki[3][i].ToString("0.00");
+                    podswietlNaCzerwono(wynikiWzorcowaniaDataGrid.Rows[i].Cells, wyniki[2][i], wyniki[3][i]);
                 }
                 
             }
@@ -195,60 +195,60 @@ namespace DotBase
         private bool SprawdzPoprawnoscDanych()
         //---------------------------------------------------------------
         {
-            if (textBox1.Text == "" || textBox2.Text == "" || textBox3.Text == "" || textBox4.Text == "" ||
-                comboBox1.SelectedIndex < 0 || comboBox2.SelectedIndex < 0)
+            if (numerKartyText.Text == "" || numerArkuszaText.Text == "" || typDozymetruText.Text == "" || numerFabrycznyDozymetruText.Text == "" ||
+                typSondyCombo.SelectedIndex < 0 || numerFabrycznySondyCombo.SelectedIndex < 0)
             {
                 MyMessageBox.Show("Błędne dane przyrządu.", "Uwaga");
                 return false;
             }
 
             // inne nastawy
-            if (textBox5.Text == "")
-                textBox5.Text = "Brak";
+            if (inneNastawyText.Text == "")
+                inneNastawyText.Text = "Brak";
 
             // napięcie zasilania
-            if (textBox6.Text == "")
-                textBox6.Text = "Nie dotyczy";
+            if (napiecieZasilaniaSondyText.Text == "")
+                napiecieZasilaniaSondyText.Text = "Nie dotyczy";
 
             // ciśnienie
-            if (textBox7.Text == "")
-                textBox7.Text = "0";
+            if (cisnienieText.Text == "")
+                cisnienieText.Text = "0";
 
             // temperatura
-            if (textBox8.Text == "")
-                textBox8.Text = "0";
+            if (temperaturaText.Text == "")
+                temperaturaText.Text = "0";
 
             // wilgotność
-            if (textBox9.Text == "")
-                textBox9.Text = "0";
+            if (wilgotnoscText.Text == "")
+                wilgotnoscText.Text = "0";
 
             // Uwagi
-            if (textBox10.Text == "")
-                textBox10.Text = "Brak";
+            if (uwagiText.Text == "")
+                uwagiText.Text = "Brak";
 
             // jeśli nie podano wybierz ostatni protokół
-            if (comboBox3.Text == "")
-                comboBox3.SelectedItem = comboBox3.Items[comboBox3.Items.Count - 1];
+            if (protokolCombo.Text == "")
+                protokolCombo.SelectedItem = protokolCombo.Items[protokolCombo.Items.Count - 1];
 
             // jeśli nie podano wybierz ostatni protokół
-            if (comboBox4.Text == "")
-                comboBox4.SelectedItem = comboBox3.FindString("mSv/h");
+            if (jednostkaCombo.Text == "")
+                jednostkaCombo.SelectedItem = protokolCombo.FindString("mSv/h");
 
             // odległość
-            if (textBox14.Text == "")
-                textBox14.Text = "0";
+            if (odlegloscText.Text == "")
+                odlegloscText.Text = "0";
 
             // źródło
-            if (textBox15.Text == "")
-                textBox15.Text = "0";
+            if (zrodloText.Text == "")
+                zrodloText.Text = "0";
 
             // wykonał
-            if (textBox11.Text == "")
-                textBox11.Text = "nie podano";
+            if (wykonalText.Text == "")
+                wykonalText.Text = "nie podano";
 
             // sprawdził
-            if (textBox12.Text == "")
-                textBox12.Text = "nie podano";
+            if (sprawdzilText.Text == "")
+                sprawdzilText.Text = "nie podano";
 
             return true;
         }
@@ -257,7 +257,7 @@ namespace DotBase
         private void UstawDzisiejszaDate()
         //---------------------------------------------------------------
         {
-            dateTimePicker1.Value = DateTime.Today;
+            dataWzorcowaniaDateTime.Value = DateTime.Today;
         }
 
         #region Wyswietlanie
@@ -283,19 +283,19 @@ namespace DotBase
         {
             CzyscOkno();
 
-            textBox2.Text = _WzorcowanieSygDawki.IdArkusza.ToString();
-            dateTimePicker1.Value = DateTime.Today;
+            numerArkuszaText.Text = _WzorcowanieSygDawki.IdArkusza.ToString();
+            dataWzorcowaniaDateTime.Value = DateTime.Today;
 
             WyswietlPodstawoweDanePrzyrzadu();
             WyswietlWszystkieJednostki();
             WyswietlWszystkieProtokoly();
             WyswietlWszystkieSondy();
 
-            int nrPoprzedniejKalibracji = _WzorcowanieSygDawki.ZnajdzNrPoprzedniejKalibracji(textBox3.Text, textBox4.Text);
+            int nrPoprzedniejKalibracji = _WzorcowanieSygDawki.ZnajdzNrPoprzedniejKalibracji(typDozymetruText.Text, numerFabrycznyDozymetruText.Text);
 
             if (0 < nrPoprzedniejKalibracji)
             {
-                textBox10.Text = "Numer poprzedniego świadectwa " + nrPoprzedniejKalibracji + "/" + _WzorcowanieSygDawki.PobierzRok(nrPoprzedniejKalibracji) + ".";
+                uwagiText.Text = "Numer poprzedniego świadectwa " + nrPoprzedniejKalibracji + "/" + _WzorcowanieSygDawki.PobierzRok(nrPoprzedniejKalibracji) + ".";
             }
         }
 
@@ -307,23 +307,23 @@ namespace DotBase
             {
                 KlasyPomocniczeCez.Przyrzad przyrzad = _WzorcowanieSygDawki.Przyrzad;
 
-                textBox3.Text = przyrzad.TypDozymetru;
-                textBox4.Text = przyrzad.NrFabrycznyDozymetru;
-                textBox5.Text = przyrzad.InneNastawy;
-                textBox6.Text = przyrzad.NapiecieZasilaniaSondy;
+                typDozymetruText.Text = przyrzad.TypDozymetru;
+                numerFabrycznyDozymetruText.Text = przyrzad.NrFabrycznyDozymetru;
+                inneNastawyText.Text = przyrzad.InneNastawy;
+                napiecieZasilaniaSondyText.Text = przyrzad.NapiecieZasilaniaSondy;
 
-                comboBox1.Items.Clear();
-                comboBox2.Items.Clear();
+                typSondyCombo.Items.Clear();
+                numerFabrycznySondyCombo.Items.Clear();
 
                 for (int i = 0; i < _WzorcowanieSygDawki.Sondy.Lista.Count; ++i)
                 {
-                    comboBox1.Items.Add(_WzorcowanieSygDawki.Sondy.Lista[i].Typ);
-                    comboBox2.Items.Add(_WzorcowanieSygDawki.Sondy.Lista[i].NrFabryczny);
+                    typSondyCombo.Items.Add(_WzorcowanieSygDawki.Sondy.Lista[i].Typ);
+                    numerFabrycznySondyCombo.Items.Add(_WzorcowanieSygDawki.Sondy.Lista[i].NrFabryczny);
                 }
 
                 Sonda s = _WzorcowanieSygDawki.ZnajdzSondeWybranaPrzezUzytkwonika();
 
-                comboBox2.SelectedIndex = comboBox2.Items.IndexOf(s.NrFabryczny);
+                numerFabrycznySondyCombo.SelectedIndex = numerFabrycznySondyCombo.Items.IndexOf(s.NrFabryczny);
             }
         }
 
@@ -333,7 +333,7 @@ namespace DotBase
         {
             if (_WzorcowanieSygDawki.PobierzDateWzorcowania())
             {
-                dateTimePicker1.Value = _WzorcowanieSygDawki.OdpowiedzBazy.Rows[0].Field<DateTime>(0);
+                dataWzorcowaniaDateTime.Value = _WzorcowanieSygDawki.OdpowiedzBazy.Rows[0].Field<DateTime>(0);
             }
         }
 
@@ -345,10 +345,10 @@ namespace DotBase
             {
                 KlasyPomocniczeCez.Warunki warunki = _WzorcowanieSygDawki.Warunki;
 
-                textBox7.Text = warunki.Cisnienie.ToString("0.0");
-                textBox8.Text = warunki.Temperatura.ToString("0.0");
-                textBox9.Text = warunki.Wilgotnosc.ToString("0.0");
-                textBox10.Text = warunki.Uwagi;
+                cisnienieText.Text = warunki.Cisnienie.ToString("0.0");
+                temperaturaText.Text = warunki.Temperatura.ToString("0.0");
+                wilgotnoscText.Text = warunki.Wilgotnosc.ToString("0.0");
+                uwagiText.Text = warunki.Uwagi;
             }
         }
 
@@ -358,10 +358,10 @@ namespace DotBase
         {
             if (_WzorcowanieSygDawki.PobierzKonkretnyProtokol())
             {
-                int index = comboBox3.Items.IndexOf(_WzorcowanieSygDawki.WybranyProtokol);
+                int index = protokolCombo.Items.IndexOf(_WzorcowanieSygDawki.WybranyProtokol);
 
                 if (index >= 0)
-                    comboBox3.SelectedIndex = index;
+                    protokolCombo.SelectedIndex = index;
             }
         }
 
@@ -371,8 +371,8 @@ namespace DotBase
         {
             if (_WzorcowanieSygDawki.PobierzPodstawoweDanePrzyrzadu())
             {
-                textBox3.Text = _WzorcowanieSygDawki.Przyrzad.TypDozymetru;
-                textBox4.Text = _WzorcowanieSygDawki.Przyrzad.NrFabrycznyDozymetru;
+                typDozymetruText.Text = _WzorcowanieSygDawki.Przyrzad.TypDozymetru;
+                numerFabrycznyDozymetruText.Text = _WzorcowanieSygDawki.Przyrzad.NrFabrycznyDozymetru;
             }
         }
 
@@ -384,7 +384,7 @@ namespace DotBase
             {
                 foreach (string nazwa in _WzorcowanieSygDawki.Jednostki.Nazwy)
                 {
-                    comboBox4.Items.Add(nazwa);
+                    jednostkaCombo.Items.Add(nazwa);
                 }
             }
         }
@@ -397,7 +397,7 @@ namespace DotBase
             {
                 foreach (DateTime data in _WzorcowanieSygDawki.Protokoly.Daty)
                 {
-                    comboBox3.Items.Add(data.ToShortDateString());
+                    protokolCombo.Items.Add(data.ToShortDateString());
                 }
             }
         }
@@ -410,8 +410,8 @@ namespace DotBase
             {
                 foreach (Sonda sonda in _WzorcowanieSygDawki.Sondy.Lista)
                 {
-                    comboBox1.Items.Add(sonda.Typ);
-                    comboBox2.Items.Add(sonda.NrFabryczny);
+                    typSondyCombo.Items.Add(sonda.Typ);
+                    numerFabrycznySondyCombo.Items.Add(sonda.NrFabryczny);
                 }
             }
         }
@@ -424,22 +424,22 @@ namespace DotBase
             {
                 foreach (KlasyPomocniczeSygDawki.DawkaWartosciWzorcowoPomiarowe.DawkaWartoscWzorcowoPomiarowa dane in _WzorcowanieSygDawki.Pomiary.Dane)
                 {
-                    var index = dataGridView1.Rows.Add(dane.Prog, "", dane.Tzmierzony, dane.WartRzeczywista, dane.Niepewnosc, dane.WartZmierzona, dane.Wspolczynnik, dane.Niepewnosc_wsp);
-                    podswietlNaCzerwono(dataGridView1.Rows[index].Cells, dane.Wspolczynnik, dane.Niepewnosc_wsp);
+                    var index = wynikiWzorcowaniaDataGrid.Rows.Add(dane.Prog, "", dane.Tzmierzony, dane.WartRzeczywista, dane.Niepewnosc, dane.WartZmierzona, dane.Wspolczynnik, dane.Niepewnosc_wsp);
+                    podswietlNaCzerwono(wynikiWzorcowaniaDataGrid.Rows[index].Cells, dane.Wspolczynnik, dane.Niepewnosc_wsp);
                 }
             }
 
             WyswietlKonkretnaJednostke();
             WyswietlKonkretnyProtokol();
 
-            textBox14.Text = _WzorcowanieSygDawki.Pomiary.odleglosc.ToString();
-            textBox15.Text = _WzorcowanieSygDawki.Pomiary.zrodlo.ToString();
+            odlegloscText.Text = _WzorcowanieSygDawki.Pomiary.odleglosc.ToString();
+            zrodloText.Text = _WzorcowanieSygDawki.Pomiary.zrodlo.ToString();
         }
 
         private void podswietlNaCzerwono(DataGridViewCellCollection row, double wspolczynnik, double niepewnosc)
         {
-            WzorcowanieMocDawkiForm.podswietlKomorke(wspolczynnik < 0.1 || wspolczynnik > 2.0, row["Wspolczynnik"]);
-            WzorcowanieMocDawkiForm.podswietlKomorke(wspolczynnik < 0.0000001 || niepewnosc / wspolczynnik > 0.4, row["Niepewnosc_wsp"]);
+            WzorcowanieMocDawkiForm.podswietlKomorke(wspolczynnik < 0.1 || wspolczynnik > 2.0, row["wspolczynnikCol"]);
+            WzorcowanieMocDawkiForm.podswietlKomorke(wspolczynnik < 0.0000001 || niepewnosc / wspolczynnik > 0.4, row["niepewnoscWspolczynnikaCol"]);
         }
 
         //---------------------------------------------------------------
@@ -448,9 +448,9 @@ namespace DotBase
         {
             if (_WzorcowanieSygDawki.PobierzDaneProtokolow())
             {
-                textBox11.Text = _WzorcowanieSygDawki.Protokol.Wzorcujacy;
-                textBox12.Text = _WzorcowanieSygDawki.Protokol.Sprawdzajacy;
-                checkBox1.Checked = _WzorcowanieSygDawki.Protokol.Dolacz;
+                wykonalText.Text = _WzorcowanieSygDawki.Protokol.Wzorcujacy;
+                sprawdzilText.Text = _WzorcowanieSygDawki.Protokol.Sprawdzajacy;
+                dolaczDoSwiadectwaCheck.Checked = _WzorcowanieSygDawki.Protokol.Dolacz;
             }
         }
 
@@ -460,10 +460,10 @@ namespace DotBase
         {
             if(_WzorcowanieSygDawki.PobierzKonkretnaJednostke())
             {
-                int index = comboBox4.Items.IndexOf(_WzorcowanieSygDawki.WybranaJednostka);
+                int index = jednostkaCombo.Items.IndexOf(_WzorcowanieSygDawki.WybranaJednostka);
 
                 if (index >= 0)
-                    comboBox4.SelectedIndex = index;
+                    jednostkaCombo.SelectedIndex = index;
             }
         }
 
@@ -477,19 +477,19 @@ namespace DotBase
             int zmiennaTestowaInt;
             double zmiennaTestowaDouble;
 
-            if (!N.doubleTryParse(textBox14.Text, out zmiennaTestowaDouble) ||
-                !Int32.TryParse(textBox15.Text, out zmiennaTestowaInt) ||
-                "" == comboBox3.Text || "" == comboBox4.Text)
+            if (!N.doubleTryParse(odlegloscText.Text, out zmiennaTestowaDouble) ||
+                !Int32.TryParse(zrodloText.Text, out zmiennaTestowaInt) ||
+                "" == protokolCombo.Text || "" == jednostkaCombo.Text)
                 return null;
 
             List<double> czasZmierzony = new List<double>();
 
-            for (UInt16 i = 0; dataGridView1.Rows[i].Cells[0].Value != null &&
-                               dataGridView1.Rows[i].Cells[1].Value != null &&
-                               dataGridView1.Rows[i].Cells[2].Value != null && i < dataGridView1.Rows.Count - 1; ++i)
+            for (UInt16 i = 0; wynikiWzorcowaniaDataGrid.Rows[i].Cells[0].Value != null &&
+                               wynikiWzorcowaniaDataGrid.Rows[i].Cells[1].Value != null &&
+                               wynikiWzorcowaniaDataGrid.Rows[i].Cells[2].Value != null && i < wynikiWzorcowaniaDataGrid.Rows.Count - 1; ++i)
             {
-                if (dataGridView1.Rows[i].Cells["tZmierzony"].Value != null &&
-                    N.doubleTryParse(dataGridView1.Rows[i].Cells["tZmierzony"].Value.ToString(), out zmiennaTestowaDouble))
+                if (wynikiWzorcowaniaDataGrid.Rows[i].Cells["czasZmierzonyCol"].Value != null &&
+                    N.doubleTryParse(wynikiWzorcowaniaDataGrid.Rows[i].Cells["czasZmierzonyCol"].Value.ToString(), out zmiennaTestowaDouble))
                 {
                     czasZmierzony.Add(zmiennaTestowaDouble);
                 }
@@ -510,18 +510,18 @@ namespace DotBase
             int zmiennaTestowaInt;
             double zmiennaTestowaDouble;
 
-            if (!N.doubleTryParse(textBox14.Text, out zmiennaTestowaDouble) || 
-                !Int32.TryParse(textBox15.Text, out zmiennaTestowaInt)     ||
-                "" == comboBox3.Text || "" == comboBox4.Text)
+            if (!N.doubleTryParse(odlegloscText.Text, out zmiennaTestowaDouble) || 
+                !Int32.TryParse(zrodloText.Text, out zmiennaTestowaInt)     ||
+                "" == protokolCombo.Text || "" == jednostkaCombo.Text)
                 return null;
 
 
             List<double> progi = new List<double>();
 
-            for (UInt16 i = 0; dataGridView1.Rows[i].Cells[0].Value != null && i < dataGridView1.Rows.Count - 1; ++i)
+            for (UInt16 i = 0; wynikiWzorcowaniaDataGrid.Rows[i].Cells[0].Value != null && i < wynikiWzorcowaniaDataGrid.Rows.Count - 1; ++i)
             {
-                if (dataGridView1.Rows[i].Cells["Prog"].Value != null && 
-                    N.doubleTryParse(dataGridView1.Rows[i].Cells["Prog"].Value.ToString(), out zmiennaTestowaDouble))
+                if (wynikiWzorcowaniaDataGrid.Rows[i].Cells["progCol"].Value != null && 
+                    N.doubleTryParse(wynikiWzorcowaniaDataGrid.Rows[i].Cells["progCol"].Value.ToString(), out zmiennaTestowaDouble))
                 {
                     progi.Add(zmiennaTestowaDouble);
                 }
@@ -558,8 +558,8 @@ namespace DotBase
                 if (false == PrzygotujDaneDoZapisu(false))
                     return false;
 
-                Properties.Settings.Default.Wykonal = textBox11.Text;
-                Properties.Settings.Default.Sprawdzil = textBox12.Text;
+                Properties.Settings.Default.Wykonal = wykonalText.Text;
+                Properties.Settings.Default.Sprawdzil = sprawdzilText.Text;
                 Properties.Settings.Default.Save();
 
                 // Zapisywanie danych
@@ -570,20 +570,20 @@ namespace DotBase
         }
 
         // tworzenie protokołu
-        private void protokółToolStripMenuItem_Click(object sender, EventArgs e)
+        private void protokolMenuItem_Click(object sender, EventArgs e)
         {
-            string sciezka = _DocumentationPathsLoader.GetPath("ProtokolySygnalizacjaDawkiWynik", Jezyk.PL) + textBox1.Text + "SygnalizacjaDawki.html";
+            string sciezka = _DocumentationPathsLoader.GetPath("ProtokolySygnalizacjaDawkiWynik", Jezyk.PL) + numerKartyText.Text + "SygnalizacjaDawki.html";
 
             Dokumenty.ProtokolSygnalizacjaDawkiModel model = new Dokumenty.ProtokolSygnalizacjaDawkiModel(
-                new DanePodstawoweModel(textBox1.Text, textBox2.Text, dateTimePicker1.Value),
-                new DanePrzyrzaduModel(textBox3.Text, textBox4.Text, textBox5.Text, comboBox1.Text, comboBox2.Text, textBox6.Text),
-                new DaneWarunkowModel(textBox7.Text, textBox8.Text, textBox9.Text, textBox10.Text),
-                new DaneWspolczynnikowModel(textBox11.Text, textBox12.Text));
+                new DanePodstawoweModel(numerKartyText.Text, numerArkuszaText.Text, dataWzorcowaniaDateTime.Value),
+                new DanePrzyrzaduModel(typDozymetruText.Text, numerFabrycznyDozymetruText.Text, inneNastawyText.Text, typSondyCombo.Text, numerFabrycznySondyCombo.Text, napiecieZasilaniaSondyText.Text),
+                new DaneWarunkowModel(cisnienieText.Text, temperaturaText.Text, wilgotnoscText.Text, uwagiText.Text),
+                new DaneWspolczynnikowModel(wykonalText.Text, sprawdzilText.Text));
             
-            model.odleglosc = textBox14.Text;
-            model.zrodlo = textBox15.Text;
-            model.jednostka = comboBox4.Text;
-            model.tabela = dataGridView1;
+            model.odleglosc = odlegloscText.Text;
+            model.zrodlo = zrodloText.Text;
+            model.jednostka = jednostkaCombo.Text;
+            model.tabela = wynikiWzorcowaniaDataGrid;
             
 
             Dokumenty.ProtokolSygnalizacjaDawki protokol = new Dokumenty.ProtokolSygnalizacjaDawki(model);
@@ -599,7 +599,7 @@ namespace DotBase
             szablon.nrArkusza = model.modelDanePodstawowe.nrArkusza;
             szablon.data = model.modelDanePodstawowe.data;
             szablon.jednostka = model.jednostka;
-            szablon.uwagi = textBox10.Text;
+            szablon.uwagi = uwagiText.Text;
 
             szablon.przyrzad.typ = model.modelDanePrzyrzadu.typ;
             szablon.przyrzad.nrFabryczny = model.modelDanePrzyrzadu.nrFabryczny;
@@ -639,18 +639,18 @@ namespace DotBase
         private void DodajWiersz(object sender, DataGridViewRowsAddedEventArgs e)
         //*******************************************************************************************************************
         {
-            dataGridView1.Rows[dataGridView1.Rows.Count - 1].Cells["tZmierzony"].Value = "0,0";
+            wynikiWzorcowaniaDataGrid.Rows[wynikiWzorcowaniaDataGrid.Rows.Count - 1].Cells["czasZmierzonyCol"].Value = "0,0";
         }
 
         //*******************************************************************************************************************
-        private void button3_Click(object sender, EventArgs e)
+        private void daneWzorcoweBtn_Click(object sender, EventArgs e)
         //*******************************************************************************************************************
         {
             DaneWzorcoweMocDawki okno = new DaneWzorcoweMocDawki();
 
             try
             {
-                okno.WyswietlDane(dateTimePicker1.Value, new DateTime(int.Parse(comboBox3.Text.Substring(0, 4)), int.Parse(comboBox3.Text.Substring(5, 2)), int.Parse(comboBox3.Text.Substring(8, 2))), comboBox4.Text);
+                okno.WyswietlDane(dataWzorcowaniaDateTime.Value, new DateTime(int.Parse(protokolCombo.Text.Substring(0, 4)), int.Parse(protokolCombo.Text.Substring(5, 2)), int.Parse(protokolCombo.Text.Substring(8, 2))), jednostkaCombo.Text);
                 okno.Show();
             }
             catch (Exception)
@@ -666,32 +666,32 @@ namespace DotBase
                 SelectNextControl((Control)sender, true, false, true, true);
         }
 
-        private void textBox7_Leave(object sender, EventArgs e)
+        private void cisnienieText_Leave(object sender, EventArgs e)
         {
-            textBox7.Text = Narzedzia.Format.PoprawFormat(textBox7.Text, 1);
+            cisnienieText.Text = Narzedzia.Format.PoprawFormat(cisnienieText.Text, 1);
         }
 
-        private void textBox8_Leave(object sender, EventArgs e)
+        private void temperaturaText_Leave(object sender, EventArgs e)
         {
-            textBox8.Text = Narzedzia.Format.PoprawFormat(textBox8.Text, 1);
+            temperaturaText.Text = Narzedzia.Format.PoprawFormat(temperaturaText.Text, 1);
         }
 
-        private void textBox9_Leave(object sender, EventArgs e)
+        private void wilgotnoscText_Leave(object sender, EventArgs e)
         {
-            textBox9.Text = Narzedzia.Format.PoprawFormat(textBox9.Text, 1);
+            wilgotnoscText.Text = Narzedzia.Format.PoprawFormat(wilgotnoscText.Text, 1);
         }
 
-        private void zapiszToolStripMenuItem_Click(object sender, EventArgs e)
+        private void zapiszMenuItem_Click(object sender, EventArgs e)
         {
             N.PotwierdzenieZapisz(this, ZapiszDane, false, true);
         }
 
-        private void label21_Click(object sender, EventArgs e)
+        private void cisnienieJednostkaLbl_Click(object sender, EventArgs e)
         {
 
         }
 
-        private void warunki_TextChanged(object sender, EventArgs e)
+        private void warunkiPomiaroweText_TextChanged(object sender, EventArgs e)
         {
             N.SprawdzZakres(sender as TextBox);
         }
