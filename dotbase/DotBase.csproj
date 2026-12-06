@@ -178,9 +178,7 @@
     </Compile>
     <Compile Include="GlobalKeyFilter.cs" />
     <Compile Include="Logging\DatabaseLog.cs" />
-    <Compile Include="Multimap.cs" />
     <Compile Include="N.cs" />
-    <Compile Include="QueryUtils.cs" />
     <Compile Include="SygnalizacjaDawkiUtils.cs" />
     <Compile Include="DanePodstawoweModel.cs" />
     <Compile Include="DanePrzyrzaduModel.cs" />
@@ -276,7 +274,6 @@
     <Compile Include="Narzedzia.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Protokol.cs" />
     <Compile Include="ProtokolSygnalizacjaDawki.cs" />
     <Compile Include="ProtokolMocDawki.cs" />
     <Compile Include="ProtokolyKalibracyjne.cs" />

@@ -321,17 +321,6 @@ namespace DotBase
                 return true;
             }
 
-            public string formatujDate(DateTime data)
-            {
-                if (jezyk == Jezyk.EN)
-                {
-                    return data.ToString("dd MMMM yyyy", new CultureInfo("en-US"));
-                }
-                else
-                {
-                    return data.ToString("dd MMMM yyyy");
-                }
-            }
         }
     }
 }

@@ -83,11 +83,6 @@ namespace DotBase
             szablon.Generate(this);
         }
 
-        private string poprawaSuffix()
-        {
-            return poprawa.Checked ? "P" : "";
-        }
-
         private void ZamykanieOkna(object sender, FormClosingEventArgs e)
         {
             e.Cancel = !N.PotwierdzenieZapisz(this, ZapiszDane, true, false);
